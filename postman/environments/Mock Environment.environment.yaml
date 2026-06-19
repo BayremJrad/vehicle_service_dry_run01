@@ -1,0 +1,12 @@
+owner: "56006052"
+team: "18617449"
+lastUpdatedBy: "56006052"
+lastRevision: 1781784122000
+name: Mock Environment
+color: null
+values:
+  - key: baseUrl
+    value: https://741b2e74-3394-4597-9366-2ad5e1316533.mock.pstmn.io
+    enabled: true
+createdAt: 2026-06-18T12:01:38.000Z
+updatedAt: 2026-06-18T12:02:02.000Z

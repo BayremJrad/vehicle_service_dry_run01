@@ -1,0 +1,68 @@
+$kind: collection
+description: |
+  # Vehicle Service Collection
+
+  This collection provides a complete set of CRUD (Create, Read, Update, Delete) endpoints for managing vehicles through the Vehicle Service API. Use it to create new vehicle records, retrieve individual or all vehicles, update vehicle details, and delete vehicles.
+
+  ---
+
+  ## Getting Started
+
+  ### 1. Set Up Your Environment
+
+  This collection uses a variable called `baseUrl` to define the root URL of the API. Before sending any requests, make sure you have the **Mock Environment** selected and that the `baseUrl` variable is set to the correct server address (e.g., `https://your-api-host.com`).
+
+  To select the environment:
+  1. Open the **Environment** dropdown in the top-right corner of Postman.
+  2. Select **Mock Environment**.
+  3. Confirm that `baseUrl` is set to the correct value. If it is not set, click the eye icon next to the environment selector, then edit the `baseUrl` value.
+
+  ### 2. Authorization
+
+  All requests in this collection inherit their authorization from the collection level. Currently, no additional authorization headers or tokens are configured — requests are sent without authentication. If the API you are targeting requires an API key, Bearer token, or other credentials, you can configure this once at the collection level:
+
+  1. Open the **Vehicle Service Collection** in the sidebar.
+  2. Click the **...** menu and select **Edit**.
+  3. Go to the **Authorization** tab.
+  4. Choose the appropriate auth type (e.g., **Bearer Token**, **API Key**, **Basic Auth**).
+  5. Enter your credentials. All requests will automatically inherit this configuration.
+
+  ### 3. Sending Your First Request
+
+  The recommended order for exploring this collection is:
+
+  1. **Create a vehicle** — Use the `POST /vehicles` request to add a new vehicle record. The request body requires fields such as `nickName`, `vin`, `make`, `model`, `year`, and `miles`.
+  2. **Get all vehicles** — Use the `GET /vehicles` request to retrieve a list of all vehicles and confirm your new record appears.
+  3. **Retrieve a vehicle** — Use the `GET /vehicles/:id` request to fetch a single vehicle. Replace the `:id` path variable with the `id` returned from the create step.
+  4. **Update a vehicle** — Use the `PATCH /vehicles/:id` request to modify fields on an existing vehicle. Replace `:id` with the vehicle's ID.
+  5. **Delete a vehicle** — Use the `DELETE /vehicles/:id` request to remove a vehicle record. Replace `:id` with the vehicle's ID.
+
+  ### 4. Path Variables
+
+  Several requests use a `:id` path variable in the URL (`{{baseUrl}}/vehicles/:id`). After creating a vehicle, copy the `id` from the response body and set it as the value of the `:id` path variable in the **Path Variables** section of each request.
+
+  ### 5. Request & Response Format
+
+  All requests and responses use **JSON**. Ensure the following headers are present (they are already pre-configured on each request):
+  - `Content-Type: application/json` — required on requests that send a body (POST, PATCH).
+  - `Accept: application/json` — tells the server to return JSON responses.
+
+  ---
+
+  ## Endpoints Overview
+
+  | Method | Endpoint | Description |
+  |--------|----------|-------------|
+  | `POST` | `/vehicles` | Create a new vehicle |
+  | `GET` | `/vehicles` | Retrieve all vehicles |
+  | `GET` | `/vehicles/:id` | Retrieve a single vehicle by ID |
+  | `PATCH` | `/vehicles/:id` | Update an existing vehicle by ID |
+  | `DELETE` | `/vehicles/:id` | Delete a vehicle by ID |
+variables:
+  baseUrl: "{{baseUrl}}"
+auth:
+  - id: 3dfb861f-01b7-4b77-bd03-ac7b97d394e6
+    type: apikey
+    name: apikey auth
+    credentials:
+      key: X-API-Key

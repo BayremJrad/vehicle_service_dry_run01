@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Retrieves a list of all vehicle records stored in the system.
+
+  **Method:** `GET`  
+  **URL:** `{{baseUrl}}/vehicles`
+
+  ### Request Headers
+  | Header | Value |
+  |--------|-------|
+  | `Accept` | `application/json` |
+
+  ### Query Parameters
+  None required. This endpoint returns all vehicles.
+
+  ### Success Response
+  Returns `200 OK` with an array of vehicle objects. Each object contains the vehicle's `id`, `nickName`, `vin`, `make`, `model`, `year`, and `miles`.
+
+  ### Tips
+  - Use this request to confirm a newly created vehicle appears in the list.
+  - The `id` field in each result can be used in the Retrieve, Update, and Delete requests.
+url: "{{baseUrl}}/vehicles"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get all vehicles.resources/examples
+order: 5000
