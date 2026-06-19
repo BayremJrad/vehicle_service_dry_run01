@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/vehicles"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Get all vehicles.resources/examples
+order: 3000

@@ -1,0 +1,14 @@
+workspace:
+  id: cd732d13-e72c-481b-98a7-5a367e00890e
+cloudResources:
+  collections:
+    ../postman/collections/Vehicle Service Collection: 56006052-79d350f9-b824-4d13-9bcf-ec7d213401f2
+    ../postman/collections/Vehicle Service QA Testing: 56006052-7efae1ea-7094-4ab9-901d-46e80e2296ea
+  environments:
+    ../postman/environments/Mock Environment.environment.yaml: 56006052-17d6fe9b-8792-4733-ac96-f795a64b1ece
+    ../postman/environments/Local.environment.yaml: 56006049-d9bd0196-37e8-4233-9532-8d7d473788d9
+  specs:
+    ../index.yaml: 6440992b-7b21-41db-923f-159d57a6963a
+localResources:
+  specs:
+    - ../index.yaml

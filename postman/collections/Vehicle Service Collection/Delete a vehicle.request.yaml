@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  Permanently deletes a vehicle record from the system.
+
+  **Method:** `DELETE`  
+  **URL:** `{{baseUrl}}/vehicles/:id`
+
+  ### Request Headers
+  | Header | Value |
+  |--------|-------|
+  | `Accept` | `application/json` |
+
+  ### Path Variables
+  | Variable | Description |
+  |----------|-------------|
+  | `id` | The unique identifier of the vehicle to delete. |
+
+  ### How to Set the Path Variable
+  1. Copy the `id` of the vehicle you want to delete from a previous **Get all vehicles** or **Create a vehicle** response.
+  2. Paste it as the value of the `:id` path variable in the URL bar.
+
+  ### Success Response
+  Returns `200 OK` or `204 No Content` confirming the vehicle has been deleted.
+
+  ### Error Responses
+  - `404 Not Found` — No vehicle exists with the given ID.
+
+  > **Warning:** This action is irreversible. Once deleted, the vehicle record cannot be recovered.
+url: "{{baseUrl}}/vehicles/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "1"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Delete a vehicle.resources/examples
+order: 4000

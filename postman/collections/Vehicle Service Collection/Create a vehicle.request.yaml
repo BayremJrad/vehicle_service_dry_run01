@@ -1,0 +1,81 @@
+$kind: http-request
+description: |-
+  Creates a new vehicle record in the system.
+
+  **Method:** `POST`  
+  **URL:** `{{baseUrl}}/vehicles`
+
+  ### Request Headers
+  | Header | Value |
+  |--------|-------|
+  | `Content-Type` | `application/json` |
+  | `Accept` | `application/json` |
+
+  ### Request Body
+  Send a JSON object with the following fields:
+
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | `nickName` | string | A friendly name for the vehicle |
+  | `vin` | string | Vehicle Identification Number (17 characters) |
+  | `make` | string | The manufacturer of the vehicle (e.g., `Ford`, `Toyota`) |
+  | `model` | string | The model name of the vehicle |
+  | `year` | string | The model year of the vehicle |
+  | `miles` | number | Current odometer reading in miles |
+
+  ### Example Request Body
+  ```json
+  {
+    "nickName": "The Lisa Marie",
+    "vin": "4M2DV11W4RDJ53329",
+    "make": "Mercury",
+    "model": "Villager",
+    "year": "1994",
+    "miles": 159864
+  }
+  ```
+
+  ### Success Response
+  Returns `201 Created` with the newly created vehicle object, including its generated `id`. **Save this `id`** — you will need it for the Retrieve, Update, and Delete requests.
+url: "{{baseUrl}}/vehicles"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nickName": "The Lisa Marie",
+      "vin": "4M2DV11W4RDJ53329",
+      "make": "Mercury",
+      "model": "Villager",
+      "year": "1994",
+      "miles": 159864
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "nickName": {
+          "type": "string"
+        },
+        "vin": {
+          "type": "string"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        },
+        "miles": {
+          "type": "integer"
+        }
+      }
+    }
+examples: ./.resources/Create a vehicle.resources/examples
+order: 1000

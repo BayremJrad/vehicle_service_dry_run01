@@ -1,0 +1,49 @@
+$kind: http-request
+description: |-
+  Retrieves a single vehicle record by its unique ID.
+
+  **Method:** `GET`  
+  **URL:** `{{baseUrl}}/vehicles/:id`
+
+  ### Request Headers
+  | Header | Value |
+  |--------|-------|
+  | `Accept` | `application/json` |
+
+  ### Path Variables
+  | Variable | Description |
+  |----------|-------------|
+  | `id` | The unique identifier of the vehicle to retrieve. Set this in the **Path Variables** section below the URL bar. |
+
+  ### How to Set the Path Variable
+  1. Send the **Create a vehicle** or **Get all vehicles** request first.
+  2. Copy the `id` value from the response.
+  3. In this request, click on the URL bar — the `:id` segment will be highlighted in the **Path Variables** table at the bottom.
+  4. Paste the copied `id` as the value.
+
+  ### Success Response
+  Returns `200 OK` with the full vehicle object matching the provided ID.
+
+  ### Error Responses
+  - `404 Not Found` — No vehicle exists with the given ID.
+url: "{{baseUrl}}/vehicles/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "1"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Retrieve a vehicle.resources/examples
+order: 2000
